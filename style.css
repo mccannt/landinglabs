@@ -68,7 +68,7 @@ figure.lead{grid-column:1/-1}
 .lead img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
 figcaption{margin-top:14px}
 figcaption strong{display:block;font:600 1.5rem/1.2 var(--display)}
-.slot{aspect-ratio:4/3;border:1px dashed #6a6f77;display:grid;place-items:center;color:var(--muted)}
+.gallery figure:not(.lead) img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 
 /* Layers */
 .layers .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px clamp(32px,5vw,80px);align-items:center}
