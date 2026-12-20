@@ -5,12 +5,47 @@ function cross() {
   queued = false;
   const max = document.documentElement.scrollHeight - innerHeight;
   const t = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-  ferry.style.transform = `translateX(${t * (document.documentElement.clientWidth - 20)}px)`;
+  ferry.style.transform = `translateX(${t * (document.documentElement.clientWidth - ferry.clientWidth)}px)`;
 }
 function queue() { if (!queued) { queued = true; requestAnimationFrame(cross); } }
 addEventListener('scroll', queue, { passive: true });
 addEventListener('resize', queue);
 cross();
+
+// On small screens the riverbank scene sits under the headline as a square, framed on the lab.
+const hero = document.querySelector('.hero');
+const scene = hero.querySelector('.scene');
+const small = matchMedia('(max-width:860px)');
+function frame() { scene.setAttribute('preserveAspectRatio', small.matches ? 'xMaxYMid slice' : 'xMidYMid slice'); }
+small.addEventListener('change', frame);
+frame();
+
+// Mark the nav link for the section in view; its orange brackets stay on.
+const links = new Map([...document.querySelectorAll('#site-nav a')].map(a => [a.hash.slice(1), a]));
+const spy = new IntersectionObserver(entries => {
+  for (const e of entries) {
+    if (!e.isIntersecting) continue;
+    links.forEach(a => a.removeAttribute('aria-current'));
+    links.get(e.target.id)?.setAttribute('aria-current', 'true');
+  }
+}, { rootMargin: '-45% 0px -50% 0px' });
+links.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
+spy.observe(hero);
+
+// Small screens: the nav opens as a full-screen menu.
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('#site-nav');
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', open);
+  nav.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); }
+});
+matchMedia('(min-width:861px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
 // Hull built from horizontal slices. z runs from 0 (keel) to 1 (deck).
 const LAYERS = 28;
