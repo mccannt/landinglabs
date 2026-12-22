@@ -13,12 +13,18 @@ addEventListener('resize', queue);
 cross();
 
 // On small screens the riverbank scene sits under the headline as a square, framed on the lab.
+// On wide, short windows it is cropped from the bottom, which keeps the river below the headline.
 const hero = document.querySelector('.hero');
 const scene = hero.querySelector('.scene');
 const small = matchMedia('(max-width:860px)');
-function frame() { scene.setAttribute('preserveAspectRatio', small.matches ? 'xMaxYMid slice' : 'xMidYMid slice'); }
+function frame() { scene.setAttribute('preserveAspectRatio', small.matches ? 'xMaxYMid slice' : 'xMidYMin slice'); }
 small.addEventListener('change', frame);
 frame();
+
+// Christmas lights on the ferry and a wreath on the sign, from December 1 to January 6.
+const today = new Date();
+const festive = today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() <= 6);
+document.documentElement.classList.toggle('festive', festive);
 
 // Mark the nav link for the section in view; its orange brackets stay on.
 const links = new Map([...document.querySelectorAll('#site-nav a')].map(a => [a.hash.slice(1), a]));
@@ -29,8 +35,8 @@ const spy = new IntersectionObserver(entries => {
     links.get(e.target.id)?.setAttribute('aria-current', 'true');
   }
 }, { rootMargin: '-45% 0px -50% 0px' });
-links.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
-spy.observe(hero);
+// Every section is watched, so the mark clears on sections with no link of their own.
+document.querySelectorAll('main > section').forEach(s => spy.observe(s));
 
 // Small screens: the nav opens as a full-screen menu.
 const menu = document.querySelector('.menu');

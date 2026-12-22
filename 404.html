@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found | Landing Labs</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#131a24">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="missing">
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <path id="arc-top" d="M-57 0A57 57 0 0 1 57 0"/>
+    <path id="arc-bottom" d="M-84 0A84 84 0 0 0 84 0"/>
+    <symbol id="ferry" viewBox="-80 -42 160 82">
+      <path fill-rule="evenodd" stroke-width="1.2" stroke-linejoin="round" d="M-77 6.5H-52.5L-42.5 17.5H42.5L52.5 6.5H77L65 31H-65ZM-75.5 33.5H75.5A2.25 2.25 0 0 1 75.5 38H-75.5A2.25 2.25 0 0 1-75.5 33.5ZM-37 13.5L-26-8.5H26L37 13.5ZM-24-3.5h7v8.5h-7ZM-10.3-3.5h7v8.5h-7ZM3.3-3.5h7v8.5h-7ZM17-3.5h7v8.5h-7ZM-23-26H-18.5L-15.5-11H-19.5ZM-8.5-26H-4.5L-4-11H-7.5ZM4.5-26H8.5L7.5-11H4ZM18.5-26H23L19.5-11H15.5ZM-26-30H26V-26H-26ZM-2-40H2V-37.5H7V-34.5H2V-30H-2V-34.5H-7V-37.5H-2Z"/>
+    </symbol>
+    <symbol id="badge" viewBox="-100 -100 200 200">
+      <circle r="99" fill="var(--plate,none)"/>
+      <g fill="var(--art)" stroke="var(--art)">
+        <circle r="91.5" fill="none" stroke-width="3.2"/>
+        <text font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="35" stroke="none" text-anchor="middle" textLength="160" lengthAdjust="spacingAndGlyphs"><textPath href="#arc-top" startOffset="50%">LANDING LABS</textPath></text>
+        <text font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="27" stroke="none" text-anchor="middle" letter-spacing="1"><textPath href="#arc-bottom" startOffset="50%">EST. 2023</textPath></text>
+        <use href="#ferry" x="-80" y="-42" width="160" height="82"/>
+      </g>
+    </symbol>
+    <filter id="halo" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="edge"/>
+      <feGaussianBlur in="edge" stdDeviation="1.8" result="near"/>
+      <feGaussianBlur in="edge" stdDeviation="10" result="wide"/>
+      <feComponentTransfer in="wide" result="far"><feFuncA type="linear" slope=".75"/></feComponentTransfer>
+      <feMerge result="spread"><feMergeNode in="far"/><feMergeNode in="near"/></feMerge>
+      <feFlood flood-color="#ffb35e"/>
+      <feComposite in2="spread" operator="in"/>
+    </filter>
+  </defs>
+</svg>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Landing Labs, home page"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#badge"/></svg></a>
+  </div>
+  <div class="cable" aria-hidden="true"></div>
+</header>
+<main>
+  <section>
+    <div class="wrap">
+      <h1>There’s no landing here</h1>
+      <p>The page you’re after doesn’t exist. The link may be mistyped or out of date.</p>
+      <div class="actions"><a class="button" href="/">Go to the home page</a></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>Landing Labs, est. 2023</span><span>Kingston Peninsula, New Brunswick, Canada</span></div></footer>
+</body>
+</html>
