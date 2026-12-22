@@ -29,6 +29,61 @@ const today = new Date();
 const festive = today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() <= 6);
 document.documentElement.classList.toggle('festive', festive);
 
+// Light snow over the river on the same dates. It falls behind the text, stops when the hero
+// is off screen, and never runs for visitors who ask for reduced motion.
+const still = matchMedia('(prefers-reduced-motion:reduce)');
+if (festive) {
+  const snow = document.createElement('canvas');
+  snow.className = 'snow';
+  snow.setAttribute('aria-hidden', 'true');
+  hero.append(snow);
+  const ctx = snow.getContext('2d');
+  let w = 0, h = 0, flakes = [], frameId = 0, last = 0, visible = false;
+
+  // depth runs from 0 (far: small, slow, faint) to 1 (near)
+  const flake = () => {
+    const depth = Math.random() ** 2;
+    return { x: Math.random() * w, y: Math.random() * h, depth, r: 0.7 + depth * 1.7, fall: 16 + depth * 34, sway: Math.random() * 6.28 };
+  };
+  const draw = now => {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#eef3fb';
+    for (const f of flakes) {
+      f.y += f.fall * dt;
+      f.sway += dt * 0.8;
+      f.x += (5 + f.depth * 8 + Math.sin(f.sway) * 9) * dt;
+      if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+      if (f.x > w + 4) f.x = -4;
+      ctx.globalAlpha = (0.35 + f.depth * 0.45) * Math.min(1, (h - f.y) / (h * 0.18) + 0.1);
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, 6.29);
+      ctx.fill();
+    }
+    frameId = requestAnimationFrame(draw);
+  };
+  const update = () => {
+    cancelAnimationFrame(frameId);
+    ctx.clearRect(0, 0, w, h);
+    if (visible && !still.matches) { last = performance.now(); frameId = requestAnimationFrame(draw); }
+  };
+  new ResizeObserver(() => {
+    const scale = Math.min(2, devicePixelRatio || 1);
+    const count = Math.round(Math.min(130, hero.clientWidth * hero.clientHeight / 9500));
+    flakes.forEach(f => { f.x *= hero.clientWidth / (w || 1); f.y *= hero.clientHeight / (h || 1); });
+    w = hero.clientWidth;
+    h = hero.clientHeight;
+    snow.width = w * scale;
+    snow.height = h * scale;
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    flakes.length = Math.min(flakes.length, count);
+    while (flakes.length < count) flakes.push(flake());
+  }).observe(hero);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(hero);
+  still.addEventListener('change', update);
+}
+
 // Mark the nav link for the section in view; its orange brackets stay on.
 const links = new Map([...document.querySelectorAll('#site-nav a')].map(a => [a.hash.slice(1), a]));
 const spy = new IntersectionObserver(entries => {
