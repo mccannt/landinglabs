@@ -43,16 +43,19 @@ nav a[aria-current]{color:var(--ink)}
 .cable svg{position:absolute;bottom:0;left:0;width:26px;height:13px;fill:var(--ink);stroke:var(--ink);will-change:transform}
 
 /* Hero: the lab on the riverbank at night. The headline sits in the sky; the sign lights up on load. */
-.hero{position:relative;display:flex;padding:0;overflow:hidden;isolation:isolate;background:#050d22;min-height:min(980px,calc(100svh - 86px))}
+.hero{position:relative;display:flex;padding:0;overflow:hidden;isolation:isolate;background:#050d22;min-height:max(34vw,min(980px,calc(100svh - 86px)))}
 .scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:linear-gradient(100deg,rgba(5,13,34,.7),rgba(5,13,34,.3) 34%,transparent 48%)}
 .hero .wrap{width:100%;padding-block:clamp(48px,10vh,120px) 48px}
 .hero h1{max-width:9.6em}
 .hero .copy>p{max-width:34ch;font-size:1.25rem;margin-top:24px;color:#d5d9de}
-/* Mid-size windows: the ferry sits further out, clear of the text beside it. */
-@media(min-width:861px) and (max-width:1240px){.river-ferry{transform:translate(361px,218px) scale(.57)}}
-@media(min-width:861px) and (max-width:1000px){.river-ferry{display:none}}
+/* Mid-size windows: the two links stack, which leaves open water for the ferry beside them. */
+@media(min-width:861px) and (max-width:1240px){
+  .hero{min-height:max(640px,min(980px,calc(100svh - 86px)))}
+  .hero .actions{flex-direction:column;align-items:flex-start}
+  .river-ferry{transform:translate(233px,132px) scale(.74)}
+}
 .power{animation:power 1.8s .35s linear both}
 @keyframes power{0%{opacity:0}9%{opacity:.75}13%{opacity:.1}21%{opacity:.9}26%{opacity:.3}31%{opacity:.4}48%,100%{opacity:1}}
 /* Christmas lights and wreath: shown only when script.js adds .festive. Slow twinkle, never a hard flash. */

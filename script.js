@@ -12,12 +12,15 @@ addEventListener('scroll', queue, { passive: true });
 addEventListener('resize', queue);
 cross();
 
-// On small screens the riverbank scene sits under the headline as a square, framed on the lab.
+// On small screens the riverbank scene sits under the headline as a square, framed on the ferry and the lab.
 // On wide, short windows it is cropped from the bottom, which keeps the river below the headline.
 const hero = document.querySelector('.hero');
 const scene = hero.querySelector('.scene');
 const small = matchMedia('(max-width:860px)');
-function frame() { scene.setAttribute('preserveAspectRatio', small.matches ? 'xMaxYMid slice' : 'xMidYMin slice'); }
+function frame() {
+  scene.setAttribute('viewBox', small.matches ? '605 0 900 900' : '0 0 1600 900');
+  scene.setAttribute('preserveAspectRatio', small.matches ? 'xMidYMid slice' : 'xMidYMin slice');
+}
 small.addEventListener('change', frame);
 frame();
 
